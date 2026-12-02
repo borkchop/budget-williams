@@ -1,0 +1,34 @@
+budget-williams
+Copyright (c) 2026 Daniel M. Borkhus
+
+This product is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It builds on the following third-party work:
+
+* cslib-frontier (Erik Demaine and the cslib-frontier authors), Apache License 2.0, used as a
+  dependency at commit 7e486c648c6c349b477c21d07cbf0c724153eb32. Two pieces are adapted into
+  BudgetWilliams.lean:
+  - The theorem witnessLanguage_not_mem_SIZE_of_budget is adapted from
+    CslibFrontier/Computability/Complexity/Classes/AlgorithmsToLowerBounds/LinearSize.lean
+    (Copyright (c) 2026 Samuel Schlesinger, Olivia Daniels, Apache License 2.0): theorems
+    LinearReduction.witnessLanguage_not_mem_SIZE and
+    exists_mem_ENP_forall_not_mem_SIZE_of_linearReduction, with the size budget and the
+    satisfiability algorithm made parameters.
+  - The theorem cast_nthRoot_le_rpow inlines the proof of Nat.cast_nthRoot_le_rpow from
+    CslibFrontier/Foundations/Analysis/SpecialFunctions/NthRoot.lean
+    (Copyright (c) 2026 Samuel Schlesinger, Apache License 2.0).
+  The Satisfiability Hypothesis (MIT Hardness Group, "ETH is Dead, Long Live SH") and its
+  equivalences SH_iff_KSAT and SH_iff_WeakETH are cslib-frontier theorems, used unchanged.
+
+* borkchop/sh-win-win, Apache License 2.0, used as a dependency at commit
+  48f6a35ba2a41305a1390847af3f0b84099d6493. Its theorems
+  SHWinWin.exists_totalDecider_pow ((b)) and SHWinWin.budget_polyTime ((c1)) are used directly.
+  The proofs of its theorem SHWinWin.circuitSAT_powerExp_of_not_SH ((a)) and of
+  SHWinWin.budget_exponent_eventually ((c2)) are reused, with small changes, in
+  totalDecider_of_KSAT, exists_tseitin and exponent_eventually.
+  Through sh-win-win and borkchop/weak-eth-square (commit
+  d8c3be0d61f0987ec2eb043ef0c221636879cbb3), the build also depends on:
+  - OpenAI's multitape Weak ETH definitions (openai/math, Apache License 2.0);
+  - Anthropic's Groundwork / PolyT toolkit (anthropics/formal-math, Apache License 2.0), via
+    borkchop/weak-eth-bridge-palomar.
+  None of these are copied here.

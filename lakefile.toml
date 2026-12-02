@@ -1,0 +1,17 @@
+name = "BudgetWilliams"
+version = "0.1.0"
+defaultTargets = ["BudgetWilliams"]
+
+[[require]]
+name = "cslib-frontier"
+git = "https://github.com/cslib-community/cslib-frontier"
+rev = "7e486c648c6c349b477c21d07cbf0c724153eb32"
+
+[[require]]
+name = "SHWinWin"
+git = "https://github.com/borkchop/sh-win-win"
+rev = "48f6a35ba2a41305a1390847af3f0b84099d6493"
+
+[[lean_lib]]
+name = "BudgetWilliams"
+roots = ["BudgetWilliams"]
